@@ -13,7 +13,7 @@ resource "aws_subnet" "strapi_subnet" {
   vpc_id                  = aws_vpc.strapi_vpc.id
   cidr_block              = "10.0.1.0/24"
   map_public_ip_on_launch = true
-  availability_zone       = "us-east-1a"
+  availability_zone       = "ap-south-1a"
   tags = {
     Name = "StrapiSubnet"
   }
@@ -82,7 +82,11 @@ resource "aws_instance" "strapi_ec2_2" {
   vpc_security_group_ids      = [aws_security_group.strapi_sg2.id]
   associate_public_ip_address = true
   key_name                    = var.key_name
-  user_data                   = file("${path.module}/user-data.sh")
+
+  user_data = templatefile("${path.module}/user-data.sh", {
+    image_tag = var.image_tag
+  })
+
   depends_on = [aws_route_table_association.strapi_rta]
 
   tags = {

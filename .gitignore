@@ -129,3 +129,8 @@ dist
 build
 .strapi-updater.json
 .strapi-cloud.json
+
+# Ignore old Terraform folders with secrets
+terraform-ec2-strapi/
+terraform-ec2-strapi-2/
+

@@ -7,9 +7,15 @@ variable "ami_id" {
 }
 
 variable "instance_type" {
-  default = "t2.medium"
+  default = "t2.micro"
 }
 
 variable "key_name" {
-  default = "mane2" # Replace with your actual EC2 key pair name
+  default = "adarsh-key" # Replace with your actual EC2 key pair name
+}
+
+
+variable "image_tag" {
+  description = "Tag of the Docker image to deploy from ECR"
+  type        = string
 }
